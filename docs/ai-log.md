@@ -3,6 +3,17 @@
 Every time you give an AI tool a significant prompt, add an entry. Three lines each.
 "Nothing was wrong" is allowed, but it is rarely true. Your instructor will read this.
 
+## Build 1
+
+### Prompt 1: Understand the assignment and run Build 1
+- **What I asked:** I uploaded the assignment PDF and asked the AI to explain what the project is, what has to be submitted, and how to run and submit Build 1 step by step.
+- **What came back:** A summary of the project (event ticketing with overselling, refunds and waitlists), the nine builds, the rules (branch per build, pull request into main, AI log), and step-by-step instructions to run the demo and benchmark and submit through GitHub.
+- **What was wrong (or "nothing"):** The first summary was guessed from partial text and wrongly said I needed `npm install`; the PDF says the project has no outside packages, so I skipped it. The instructions also did not warn that PowerShell blocks `npm` scripts on Windows, so `npm run demo` failed until I ran `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`. After that, both `npm run demo` and `npm run benchmark` ran correctly.
+
+### Prompt 2: Explain the benchmark result
+- **What I asked:** Which number grows and which stays flat when BOOKINGS is doubled, and why.
+- **What came back:** `Array.find` is O(n): it checks bookings one by one, so more bookings means more work. `Map.get` is O(1): it jumps straight to the booking by its reference, so the time stays about flat. In my run, `Map.get` was much faster than `Array.find`.
+- **What was wrong (or "nothing"):** Nothing. It matches what the benchmark printed.
 ## Build 2
 
 ### Prompt 1: Build 2 prompt (docs/build-2.md)
